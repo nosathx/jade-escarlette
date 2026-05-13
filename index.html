@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>XV Años - Jade y Escarlette</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:white;
+    font-family:'Cormorant Garamond', serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+    overflow-x:hidden;
+}
+
+.container{
+    width:100%;
+    max-width:650px;
+    animation:fadeIn 2s ease;
+}
+
+.card{
+    width:100%;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 35px rgba(0,0,0,0.15);
+    background:white;
+}
+
+.card img{
+    width:100%;
+    display:block;
+}
+
+.countdown-container{
+    margin-top:25px;
+    background:#ffffff;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.countdown-title{
+    font-size:1.8rem;
+    color:#1c2c5b;
+    margin-bottom:20px;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.time-box{
+    background:#f7f7f7;
+    border-radius:15px;
+    padding:15px 10px;
+}
+
+.time-number{
+    font-size:2rem;
+    color:#1c2c5b;
+    font-weight:600;
+}
+
+.time-label{
+    margin-top:5px;
+    color:#c9a646;
+    font-size:0.9rem;
+    text-transform:uppercase;
+}
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:50px;
+    transition:0.3s;
+    font-size:1rem;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.whatsapp{
+    background:#25D366;
+    color:white;
+}
+
+.music{
+    background:#1c2c5b;
+    color:white;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    color:#555;
+    font-size:1rem;
+    line-height:1.5;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:600px){
+
+    body{
+        padding:10px;
+    }
+
+    .countdown{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .btn{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay playsinline>
+    <source src="xv años short.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div class="card">
+        <img src="Invitacion final.jpg" alt="Invitación XV años">
+    </div>
+
+    <div class="countdown-container">
+
+        <div class="countdown-title">
+            Faltan...
+        </div>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <div class="time-number" id="days">00</div>
+                <div class="time-label">Días</div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="hours">00</div>
+                <div class="time-label">Horas</div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="minutes">00</div>
+                <div class="time-label">Minutos</div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="seconds">00</div>
+                <div class="time-label">Segundos</div>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <a 
+            class="btn whatsapp"
+            href="https://wa.me/5216861624202"
+            target="_blank">
+
+            Confirmar Asistencia
+
+            </a>
+
+            <button class="btn music" onclick="toggleMusic()">
+                Música
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Con cariño te esperamos para compartir este momento tan especial ✨
+    </div>
+
+</div>
+
+<script>
+
+const eventDate = new Date("May 30, 2026 13:00:00").getTime();
+
+const countdown = setInterval(() => {
+
+    const now = new Date().getTime();
+
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+
+    document.getElementById("hours").innerHTML = hours;
+
+    document.getElementById("minutes").innerHTML = minutes;
+
+    document.getElementById("seconds").innerHTML = seconds;
+
+}, 1000);
+
+const music = document.getElementById("music");
+
+music.volume = 0.6;
+
+music.loop = false;
+
+// AUTOPLAY REAL
+window.addEventListener('load', () => {
+
+    const playPromise = music.play();
+
+    if(playPromise !== undefined){
+
+        playPromise
+        .then(() => {
+            console.log("Música reproduciéndose");
+        })
+        .catch(() => {
+
+            // Algunos navegadores móviles bloquean autoplay
+            // Entonces intenta nuevamente al primer toque
+
+            document.body.addEventListener('touchstart', () => {
+                music.play();
+            }, { once:true });
+
+            document.body.addEventListener('click', () => {
+                music.play();
+            }, { once:true });
+
+        });
+
+    }
+
+});
+
+function toggleMusic(){
+
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+
+}
+
+</script>
+
+</body>
+</html>
